@@ -1,51 +1,50 @@
 # Contributing to BrainPATHS
 
-BrainPATHS is research software. This release candidate is not yet approved
-for redistribution; the final license and contribution terms are pending.
-After publication, please use the public repository's issue tracker and pull
-requests for software feedback. Contact the maintainers privately about
-potential security or privacy issues rather than posting sensitive details.
+Contributions to BrainPATHS are welcome, including bug reports, methodological suggestions, documentation improvements and new scientific applications.
 
-## Report an issue
+BrainPATHS is developed at Vrije Universiteit Brussel (VUB) as a research software framework for investigating the temporal organisation of brain activity.
 
-Include the version or commit, operating system, Python/dependency versions,
-command, expected and actual behaviour, and a minimal **synthetic** reproducer.
-Do not attach MEG/EEG data, clinical metadata, participant identifiers, trained
-models, credentials, private paths or unpublished research outputs. Sanitise
-logs before sharing them.
+## Reporting issues
 
-## Work on a change
+Please use [GitHub Issues](https://github.com/jvschepe/BrainPATHS/issues) to report bugs or suggest improvements. Where possible, include:
 
-Use an isolated Python 3.11 environment and install `.[test]` for CPU tests.
-Read the [installation guide](docs/INSTALLATION.md) and
-[validation overview](website/validation/index.md). Keep changes focused;
-separate algorithm changes from refactoring and document scientific assumptions.
-Add regression tests based on independent, small synthetic examples. Preserve
-trial boundaries, time units and state-numbering conventions. Document any
-changes to numerical results or defaults.
+- A description of the issue.
+- The BrainPATHS and Python versions used.
+- A minimal reproducible example using synthetic data.
+- The expected and observed behaviour.
+
+Please do not upload confidential research data or participant-level information.
+
+## Contributing code
+
+For substantial changes, particularly those affecting scientific methodology, please open an issue before submitting a pull request.
+
+Contributions should:
+
+- Include appropriate tests.
+- Document changes to scientific assumptions or numerical behaviour.
+- Preserve reproducibility wherever possible.
+- Update the relevant documentation.
+
+To install the development dependencies and run the test suite from the repository root:
 
 ```bash
 python -m pip install '.[test]'
 python -m pytest -q
-python tools/check_release.py
-python -m unittest discover -s tools/tests -v
 ```
 
-The public candidate tests reusable functionality only. The full private historical suites are separate. Document source changes transparently.
+## Contributing documentation
 
-## Documentation
+The [scientific website](https://jvschepe.github.io/BrainPATHS/) is maintained in the `website/` directory. Contributions to tutorials, methodological explanations and scientific illustrations are particularly welcome.
 
-Edit `website/` for the public site, `README.md` for the entry point, and
-`docs/` for technical records. Keep examples synthetic and label illustrative
-figures. Use relative links; do not include private manuscript results. Build
-locally with a separate documentation environment:
+Please edit the documentation source files rather than the generated HTML.
 
-```bash
-python tools/check_website.py
-zensical build --clean --strict
-python tools/check_release.py --site
-```
+## Scientific collaborations
 
-Keep generated site files and caches out of Git. The project is undergoing
-methodological validation; passing software tests does not establish a general
-statistical or clinical claim.
+We welcome discussions about new methodological developments and applications of BrainPATHS in neuroscience.
+
+For scientific collaborations, please contact the project maintainer, [Jeroen Van Schependom](https://jeroenvanschependom.be), at Vrije Universiteit Brussel.
+
+## License
+
+BrainPATHS is distributed under the Apache License 2.0. Contributions must be compatible with this license.
