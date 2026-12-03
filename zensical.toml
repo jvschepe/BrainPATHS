@@ -1,0 +1,29 @@
+[project]
+site_name = "BrainPATHS"
+site_url = "https://jvschepe.github.io/BrainPATHS/"
+repo_url = "https://github.com/jvschepe/BrainPATHS"
+site_description = "Research software for the temporal organisation of brain activity"
+docs_dir = "website"
+site_dir = "site"
+use_directory_urls = false
+extra_css = ["assets/styles/brainpaths.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "The science" = [{ "Why sequences?" = "science/index.md" }, { "Cognition and disease" = "science/cognition.md" }] },
+  { "Methods" = [{ "Overview" = "methods/index.md" }, { "Brain-state modelling" = "methods/hmm.md" }, { "Motif extraction" = "methods/motifs.md" }, { "Time-aware nulls" = "methods/null-models.md" }, { "Higher-order prediction" = "methods/prediction.md" }] },
+  { "Tutorials" = [{ "Installation" = "tutorials/installation.md" }, { "First motif analysis" = "tutorials/first-analysis.md" }, { "Portable data format" = "tutorials/input-format.md" }, { "Python API" = "tutorials/api.md" }] },
+  { "Applications" = "applications/index.md" },
+  { "Publications" = "publications/index.md" },
+  { "Validation" = "validation/index.md" },
+  { "About and citation" = "about/index.md" },
+]
+
+[project.theme]
+logo = "assets/figures/logo.svg"
+favicon = "assets/figures/logo.svg"
+features = ["navigation.tabs", "navigation.top", "content.code.copy"]
+font = false
+[project.theme.palette]
+scheme = "default"
+primary = "custom"
+accent = "custom"

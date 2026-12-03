@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use BrainPATHS, please cite this software release and the relevant associated publications."
+type: software
+title: "BrainPATHS: Research software for the temporal organisation of brain activity"
+authors:
+  - family-names: "Van Schependom"
+    given-names: "Jeroen"
+    affiliation: "Vrije Universiteit Brussel"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/jvschepe/BrainPATHS"
+url: "https://jvschepe.github.io/BrainPATHS/"
+abstract: "Research software for descriptive brain-state sequence analysis and experimental temporal modelling. Includes synthetic examples and independent numerical verification. Statistical inference remains exploratory."

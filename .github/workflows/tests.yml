@@ -1,0 +1,101 @@
+name: Software checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: software-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  installation:
+    name: Installed wheel (${{ matrix.python }}, ${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.10'
+            mode: core
+          - python: '3.11'
+            mode: core
+          - python: '3.12'
+            mode: core
+          - python: '3.11'
+            mode: motif
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build distribution and test installed package
+        env:
+          MODE: ${{ matrix.mode }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE"
+          WORK=$(mktemp -d "$RUNNER_TEMP/brainpaths.XXXXXX")
+          python -m venv "$WORK/build-env"
+          "$WORK/build-env/bin/python" -m pip install build
+          "$WORK/build-env/bin/python" -m build --outdir "$WORK/dist"
+          wheels=("$WORK/dist/"*.whl)
+          test "${#wheels[@]}" = 1
+          WHEEL="${wheels[0]}"
+          sdists=("$WORK/dist/"*.tar.gz)
+          test "${#sdists[@]}" = 1
+          # Structural checks require 3.11+ (tomllib); smoke still runs on 3.10.
+          if [ "${{ matrix.python }}" != 3.10 ]; then
+            python tools/check_release.py --wheel "$WHEEL" --sdist "${sdists[0]}"
+          fi
+          python -m venv "$WORK/installed"
+          PY="$WORK/installed/bin/python"
+          if [ "$MODE" = core ]; then
+            "$PY" -m pip install "$WHEEL"
+            FLAG=--expect-core-only
+          else
+            "$PY" -m pip install "${WHEEL}[motif]"
+            FLAG=--schedule
+          fi
+          "$PY" -m pip check
+          cd "$WORK"
+          "$PY" -I "$ROOT/tools/smoke_install.py" "$FLAG"
+  checkout-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test]'
+      - run: python -m pip check
+      - name: Run public-scope tests
+        env:
+          MPLBACKEND: Agg
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pytest -q | tee "$RUNNER_TEMP/brainpaths-tests.log"
+          if grep -Eq '[1-9][0-9]* skipped' "$RUNNER_TEMP/brainpaths-tests.log"; then
+            echo 'Unexpected skipped tests; investigate before release.' >&2
+            exit 1
+          fi
+  release-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python tools/check_release.py --git
+      - run: python -m unittest discover -s tools/tests -v

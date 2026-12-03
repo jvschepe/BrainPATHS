@@ -1,0 +1,18 @@
+# The Python distribution is the reusable library, not the research checkout.
+include README.md pyproject.toml MANIFEST.in LICENSE NOTICE CITATION.cff
+recursive-include src/brainpaths *.py
+prune tests
+prune docs
+prune examples
+prune hmm
+prune motif_analysis
+prune ms_vs_hc
+prune environments
+prune configs
+prune tools
+global-exclude *.pyc *.pyo
+
+prune website
+prune site
+exclude zensical.toml
+exclude STAGE12C_BASE_SHA256.txt

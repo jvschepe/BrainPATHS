@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Research data and generated outputs
+data/
+outputs/
+results/
+HMM_runs/
+checkpoints/
+
+# Large scientific data files
+*.fif
+*.fif.gz
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.mat
+*.nii
+*.nii.gz
+*.pt
+*.ckpt
+*.zip
+
+# Local configurations and credentials
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.json
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+.ipynb_checkpoints/
+
+# Operating system and editors
+.DS_Store
+.vscode/
+.idea/
+
+# BrainPATHS data-handling Python source code
+!/src/brainpaths/data/
+!/src/brainpaths/data/*.py
+
+# Generated documentation site
+/site/
+
+# Zensical local build cache and Numba compilation cache
+/.cache/
+*.nbc
+*.nbi
